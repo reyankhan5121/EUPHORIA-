@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #111111;
+  --color-obsidian-deep: #0B0A09;
+  --color-obsidian-soft: #171513;
+  --color-gold: #C6A56B;
+  --color-gold-light: #E2CCA0;
+  --color-gold-deep: #7D602B;
+  --color-ivory: #F8F5EF;
+  --color-cream: #EDE5D9;
+  --color-ink-muted: #554F47;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8F5EF;
+    color: #111111;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #C6A56B;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C6A56B;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle satin architectural weave for dark luxury bands (zero-cost compositor texture) */
+.luxury-grain {
+  position: relative;
+}
+
+.luxury-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(
+    rgba(198, 165, 107, 0.08) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 18px 18px;
+}
+
+/* Soft ambient candlelight spotlight for dark-room gallery */
+.gallery-spotlight {
+  background-image: radial-gradient(
+    ellipse 70% 42% at 50% 0%,
+    rgba(198, 165, 107, 0.09) 0%,
+    rgba(198, 165, 107, 0.02) 48%,
+    transparent 76%
+  );
+}
+
+/* Subtle slow hero ambient drift (compositor-only) */
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1.0);
+  }
+}
+
+.animate-hero-drift {
+  animation: heroSlowZoom 18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Minimalist scroll cue */
+@keyframes gentleScrollLine {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: gentleScrollLine 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Serene editorial marquee divider */
+@keyframes editorialMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-editorial-marquee {
+  display: flex;
+  width: max-content;
+  animation: editorialMarquee 46s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-editorial-marquee {
+  animation-play-state: paused;
+}
+
+/* Crisp gold shimmer sweep on primary couture buttons */
+.btn-couture-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #CFAF74 0%, #C6A56B 52%, #B59256 100%);
+  color: #111111;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-couture-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 250, 238, 0.32) 48%,
+    transparent 76%
+  );
+  transform: translateX(-130%);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-couture-gold:hover::after {
+  transform: translateX(130%);
+}
+
+.btn-couture-gold:hover {
+  filter: brightness(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-drift,
+  .animate-scroll-line,
+  .animate-editorial-marquee {
+    animation: none;
+    transform: none;
+  }
+  .btn-couture-gold::after {
+    display: none;
+  }
+}

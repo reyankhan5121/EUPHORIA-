@@ -1,0 +1,6 @@
+{
+  "name": "Euphoria Management",
+  "description": "Luxury event management, wedding planning, corporate events, and bespoke floral decoration studio in Durgapur, West Bengal. We create moments. You live the magic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
